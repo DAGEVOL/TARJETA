@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjeta Digital - David Castillo Robles</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0a1f44, #4a90e2);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .card {
+        background: white;
+        color: #333;
+        width: 350px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        padding: 25px;
+        text-align: center;
+    }
+
+    .logo {
+        width: 120px;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        margin: 10px 0 5px;
+        font-size: 22px;
+    }
+
+    h2 {
+        margin: 0 0 15px;
+        font-size: 16px;
+        color: #4a90e2;
+        font-weight: normal;
+    }
+
+    .info {
+        margin: 10px 0;
+        font-size: 14px;
+    }
+
+    .button {
+        margin-top: 10px;
+        padding: 12px;
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .primary {
+        background: #0a1f44;
+    }
+
+    .primary:hover {
+        background: #4a90e2;
+    }
+
+    .whatsapp {
+        background: #25D366;
+    }
+
+    .whatsapp:hover {
+        background: #1ebe5d;
+    }
+
+    .offer {
+        background: #ff6b00;
+    }
+
+    .offer:hover {
+        background: #e65c00;
+    }
+
+    .social a {
+        margin: 0 8px;
+        text-decoration: none;
+        color: #0a1f44;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <img class="logo" src="https://www.volvocars.com/static/shared/images/volvo-spread-wordmark.svg" alt="Volvo Logo">
+
+    <h1>David Castillo Robles</h1>
+    <h2>Gerente</h2>
+
+    <div class="info">📍 Surauto Volvo</div>
+    <div class="info">📞 610 910 466</div>
+    <div class="info">✉️ david.castillo@surautovolvo.com</div>
+    <div class="info">🌐 www.surautovolvo.com</div>
+
+    <div class="social">
+        <a href="#">LinkedIn</a>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+    </div>
+
+    <button class="button primary" onclick="guardarContacto()">Guardar contacto</button>
+    <button class="button whatsapp" onclick="abrirWhatsApp()">Contactar por WhatsApp</button>
+    <button class="button offer" onclick="solicitarOferta()">Solicitar oferta</button>
+</div>
+
+<script>
+function guardarContacto() {
+    const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:David Castillo Robles
+ORG:Surauto Volvo
+TITLE:Gerente
+TEL:+34610910466
+EMAIL:david.castillo@surautovolvo.com
+URL:https://www.surautovolvo.com
+END:VCARD`;
+
+    const blob = new Blob([vcard], { type: 'text/vcard' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'David_Castillo_Robles.vcf';
+    link.click();
+}
+
+function abrirWhatsApp() {
+    const telefono = "34610910466";
+    const mensaje = encodeURIComponent("Hola David, te contacto desde tu tarjeta digital.");
+    window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
+}
+
+function solicitarOferta() {
+    const telefono = "34610910466";
+    const mensaje = encodeURIComponent("Hola David, me gustaría recibir una oferta de un Volvo. ¿Podemos verlo?");
+    window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
+}
+</script>
+
+</body>
+</html>
